@@ -13,7 +13,7 @@ import { VideoHero, HeroButton } from "@/components/premium/VideoHero";
 import { DishShowcase } from "@/components/premium/DishShowcase";
 import { stockVideo, stockPhoto } from "@/components/premium/stock";
 
-const ACCENT = "#ffcc33";
+const ACCENT = "#ec1c84";
 
 export const Route = createFileRoute("/")({
   head: () => ({
