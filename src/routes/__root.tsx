@@ -132,7 +132,7 @@ function RootComponent() {
       </main>
       <Footer />
       <ChatWidget />
-      <SiteFX chat={false} accent="#ec1c84" info={{ name: "Love Kati", phone: business.phone, address: business.address, hours: "" }} />
+      <SiteFX dark="#1a0610" onAccent="#ffffff" chat={false} accent="#ec1c84" info={{ name: "Love Kati", phone: business.phone, address: business.address, hours: "" }} />
       <a href={business.phoneHref} className="btn-pop btn-sun fixed bottom-4 right-4 z-40 px-4 py-3 text-lg lg:hidden" aria-label={`Call ${business.phone}`}>
         <Phone className="h-5 w-5" /> Call
       </a>
