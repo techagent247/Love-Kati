@@ -1,3 +1,4 @@
+import { SiteHeader } from "@/components/premium/SiteHeader";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -126,7 +127,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-sun focus:p-3">Skip to content</a>
-      <Header />
+      <SiteHeader accent="#ec1c84" brand={<span className="font-display text-3xl uppercase leading-none text-white">Love<span style={{ color: "#ec1c84" }}> Kati</span></span>} nav={[{ label: "Menu", href: "/menu" }, { label: "Catering", href: "/catering" }, { label: "About", href: "/about" }, { label: "Contact", href: "/contact" }]} phone={"01582 550100"} orderUrl={"tel:+441582550100"} />
       <main id="main">
         <Outlet />
       </main>
