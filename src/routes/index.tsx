@@ -1,3 +1,4 @@
+import { VideoStory } from "@/components/premium/VideoStory";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Phone } from "lucide-react";
 import katiImg from "@/assets/kati-roll.jpg";
@@ -59,6 +60,11 @@ function Home() {
           { name: "Tandoori Tikka", image: stockPhoto.tandoori2, tag: "From the grill" },
         ]}
       />
+      <VideoStory accent="#ec1c84" clips={[
+        { src: stockVideo.chefPlating, eyebrow: "The kitchen", title: "Where the magic happens", text: "Fresh spices ground daily, sauces simmered slowly, every dish cooked to order at Love Kati." },
+        { src: stockVideo.spiceTags, eyebrow: "The flavour", title: "Spice you can feel", text: "Bold, layered and balanced, the way Indian food is meant to taste." },
+        { src: stockVideo.plated, eyebrow: "The experience", title: "Made to be shared", text: "Dine in, collect or have it delivered hot to your door." },
+      ]} />
 
       <Marquee className="bg-sun text-ink -rotate-1 scale-105" items={["Kati Rolls", "Chaat", "Gunpowder Chips", "Curries", "Weddings", "Garden Parties", "Birthdays", "BBQs"]} />
 
