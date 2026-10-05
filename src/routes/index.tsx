@@ -9,6 +9,11 @@ import { MenuCard } from "@/components/MenuCard";
 import { OrderButton } from "@/components/OrderButton";
 import { business } from "@/data/business";
 import { menu } from "@/data/menu";
+import { VideoHero, HeroButton } from "@/components/premium/VideoHero";
+import { DishShowcase } from "@/components/premium/DishShowcase";
+import { stockVideo, stockPhoto } from "@/components/premium/stock";
+
+const ACCENT = "#ffcc33";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -27,42 +32,33 @@ function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="relative min-h-screen overflow-hidden bg-magenta text-paper">
-        <div className="absolute inset-0 bg-dots-light" />
-        <div className="relative mx-auto grid min-h-screen max-w-7xl items-center gap-10 px-5 pb-16 pt-32 lg:grid-cols-[1.1fr_1fr]">
-          <div className="relative z-10">
-            <p className="sticker bg-sun text-ink animate-rise">Harpenden · Wheathampstead</p>
-            <h1 className="mt-5 text-[22vw] uppercase leading-[0.82] text-shadow-pop animate-[pop_0.8s_cubic-bezier(.34,1.56,.64,1)_both] sm:text-[8.5rem] lg:text-[9.5rem]">
-              Love<br />
-              <span className="text-sun">Kati</span>
-            </h1>
-            <div className="relative mt-3 w-fit">
-              <PaintStroke className="absolute -bottom-1 left-0 h-8 w-full" />
-              <p className="relative font-label text-3xl text-paper animate-rise md:text-5xl" style={{ animationDelay: "300ms" }}>Proper Indian Street Food</p>
-            </div>
-            <p className="mt-6 max-w-md text-lg animate-rise md:text-xl" style={{ animationDelay: "450ms" }}>Big Indian flavours. Proper street-food attitude.</p>
-            <div className="mt-8 flex flex-wrap gap-4 animate-rise" style={{ animationDelay: "600ms" }}>
-              <Link to="/menu" className="btn-pop btn-sun">Explore the menu <ArrowRight className="h-5 w-5" /></Link>
-              <OrderButton className="btn-paper" />
-              <Link to="/catering" className="btn-pop btn-ink">Hire Us</Link>
-            </div>
-          </div>
-
-          <div className="relative">
-            <div className="relative mx-auto aspect-square w-full max-w-[560px] overflow-hidden rounded-[2rem] border-4 border-ink animate-reveal" style={{ boxShadow: "var(--shadow-pop-lg)", animationDelay: "200ms" }}>
-              <img src={katiImg} alt="Chicken tikka kati rolls wrapped in paratha" width={1280} height={1280} className="h-full w-full object-cover animate-slow-zoom" />
-            </div>
-            <StarBurst className="absolute -left-4 -top-6 h-24 w-24 animate-pop" style={{ animationDelay: "900ms" }} />
-            <StarBurst className="absolute -bottom-6 right-6 h-16 w-16 animate-pop" style={{ animationDelay: "1050ms" }} />
-            <div className="absolute -right-2 top-10 rotate-6 rounded-full border-2 border-ink bg-saffron px-5 py-4 text-center text-ink animate-pop md:-right-6" style={{ animationDelay: "1200ms", boxShadow: "var(--shadow-pop)" }}>
-              <p className="font-display text-xl leading-none">Kati<br />Rolls</p>
-            </div>
-            <HandArrow className="absolute -left-16 bottom-24 hidden h-16 w-24 rotate-[200deg] text-sun lg:block" />
-            <Spark className="absolute left-1/3 -top-10 h-8 w-8 text-sun animate-float" />
-            <Spark className="absolute -bottom-10 left-10 h-6 w-6 text-paper animate-float" />
-          </div>
-        </div>
-      </section>
+      <VideoHero
+        accent={ACCENT}
+        slides={[
+          { src: stockVideo.wokFire, eyebrow: "Harpenden · Wheathampstead", title: "Love Kati. Proper Indian street food.", subtitle: "Big Indian flavours. Proper street-food attitude." },
+          { src: stockVideo.chiliPowder, eyebrow: "Kati rolls · Chaat · Gunpowder chips", title: "Rolled hot, loaded loud", subtitle: "Flaky paratha, smoky tikka, chutneys that bite back." },
+          { src: stockVideo.kitchenTeam, eyebrow: "Weddings · Parties · BBQs", title: "We bring the street food to you", subtitle: "Book our team for your next event." },
+        ]}
+        actions={<>
+          <HeroButton href="/menu" accent={ACCENT}>Explore the menu <ArrowRight className="h-4 w-4" /></HeroButton>
+          <HeroButton href={business.phoneHref} ghost><Phone className="h-4 w-4" /> {business.phone}</HeroButton>
+          <HeroButton href="/catering" ghost>Hire us</HeroButton>
+        </>}
+      />
+      <DishShowcase
+        accent={ACCENT}
+        eyebrow="Street-food favourites"
+        title="Grab it, roll it, love it"
+        menuHref="/menu"
+        dishes={[
+          { name: "Kati Rolls", image: katiImg, tag: "Signature" },
+          { name: "Chaat", image: chaatImg, tag: "Street classic" },
+          { name: "Gunpowder Chips", image: chipsImg, tag: "Spicy" },
+          { name: "Curries", image: curryImg, tag: "Comfort" },
+          { name: "Samosas", image: stockPhoto.samosa, tag: "Snack" },
+          { name: "Tandoori Tikka", image: stockPhoto.tandoori2, tag: "From the grill" },
+        ]}
+      />
 
       <Marquee className="bg-sun text-ink -rotate-1 scale-105" items={["Kati Rolls", "Chaat", "Gunpowder Chips", "Curries", "Weddings", "Garden Parties", "Birthdays", "BBQs"]} />
 

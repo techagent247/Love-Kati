@@ -6,7 +6,7 @@ export const business = {
   phoneHref: "tel:+441582550100",
   website: "https://www.lovekati.co.uk/",
   area: "Wheathampstead / Harpenden, UK",
-  address: "Harpenden Road, Harpenden, AL5 2, United Kingdom",
+  address: "Harpenden, AL5 1SU, United Kingdom",
   email: "", // add confirmed email here
   // External ordering destination. Leave empty until an official ordering link is confirmed.
   orderOnlineUrl: "",
