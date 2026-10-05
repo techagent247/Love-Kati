@@ -1,3 +1,5 @@
+import { CategoryBanner } from "@/components/premium/CategoryBanner";
+import { photoFor } from "@/components/premium/stock";
 import { categories, itemsIn, type CategoryId } from "@/data/menu";
 import { MenuCard } from "./MenuCard";
 import { Reveal, Squiggle } from "./graphics";
@@ -7,6 +9,7 @@ export function CategorySection({ id, index = 0 }: { id: CategoryId; index?: num
   return (
     <section className={index % 2 ? "bg-paper px-5 py-20" : "bg-cream px-5 py-20"}>
       <div className="mx-auto max-w-7xl">
+        <CategoryBanner title={cat.title} image={photoFor(cat.title, index)} accent="#ec1c84" subtitle={cat.label} />
         <Reveal>
           <p className="font-label text-2xl text-magenta">{cat.label}</p>
           <h2 className="text-5xl uppercase md:text-7xl">{cat.title}</h2>
